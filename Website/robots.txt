@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the sitemap URL once deployed to GitHub Pages
+Sitemap: https://ayushjoshi29921.github.io/phone-scanner/sitemap.xml
