@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 69.0 69.0" fill="none">
+  <path d="M14.04,24.74 L14.04,10.84 A4.66,4.66 0,0 1,18.7 6.18 L40.62,6.18 L53.68,19.24 L53.68,31.2 M32.0,54.49 L18.7,54.49 A4.66,4.66 0,0 1,14.04 49.83 L14.04,48.06" fill="none" stroke="currentColor" stroke-width="5.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40.62,6.18 L40.62,16.91 A2.33,2.33 0,0 0,42.95 19.24 L53.68,19.24" fill="none" stroke="currentColor" stroke-width="4.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34.0,47.13 L10.4,47.13 A4.66,4.66 0,0 1,5.74 42.46 L5.74,30.34 A4.66,4.66 0,0 1,10.4 25.67 L41.18,25.67 A4.66,4.66 0,0 1,45.84 30.34 L45.84,33.5" fill="none" stroke="currentColor" stroke-width="4.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10.9,30.8 H18.1 A0.75,0.75 0,0 1,18.85 31.55 V32.25 A0.75,0.75 0,0 1,18.1 33.0 H15.7 V42.0 A0.75,0.75 0,0 1,14.95 42.74 H14.0 A0.75,0.75 0,0 1,13.25 42.0 V33.0 H10.9 A0.75,0.75 0,0 1,10.15 32.25 V31.55 A0.75,0.75 0,0 1,10.9 30.8 Z M33.3,30.8 H40.5 A0.75,0.75 0,0 1,41.25 31.55 V32.25 A0.75,0.75 0,0 1,40.5 33.0 H38.1 V42.0 A0.75,0.75 0,0 1,37.35 42.74 H36.4 A0.75,0.75 0,0 1,35.65 42.0 V33.0 H33.3 A0.75,0.75 0,0 1,32.55 32.25 V31.55 A0.75,0.75 0,0 1,33.3 30.8 Z" fill="currentColor"/>
+  <path d="M22.4,32.0 L29.2,41.6 M29.2,32.0 L22.4,41.6" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round"/>
+  <path d="M40.5,47.0 V42.5 A3.0,3.0 0,0 1,43.5 39.5 H48.0 M57.0,39.5 H61.5 A3.0,3.0 0,0 1,64.5 42.5 V47.0 M40.5,56.0 V60.5 A3.0,3.0 0,0 0,43.5 63.5 H48.0 M57.0,63.5 H61.5 A3.0,3.0 0,0 0,64.5 60.5 V56.0" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50.5,45.2 H54.5 L59.4,57.8 H55.6 L54.65,55.1 H50.35 L49.4,57.8 H45.6 L50.5,45.2 Z M51.2,52.2 H53.8 L52.5,48.2 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg>
