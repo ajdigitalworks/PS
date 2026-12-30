@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backups, Security &amp; FAQ — Phone Scanner</title>
+  <meta name="description" content="Compare .pszip, .psbackup, and optional Google Drive backup methods, plus Recycle Bin, App Lock security, and honest FAQ for Phone Scanner." />
+  <meta name="theme-color" content="#f8f9ff" />
+  <meta property="og:title" content="Backups, Security & FAQ — Phone Scanner" />
+  <meta property="og:description" content="Compare .pszip, .psbackup, and optional Google Drive backup methods, App Lock, Recycle Bin & FAQ." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/app-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/app-icon-round.png" />
+  <link rel="apple-touch-icon" href="assets/app-icon.png" />
+  <script src="theme-engine.js"></script>
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="dummy-app.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/app-icon-round.png" alt="Phone Scanner icon" width="36" height="36" />
+        <span>Phone Scanner</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="tools.html">13 Tools</a>
+        <a class="nav-link" href="features.html">Features</a>
+        <a class="nav-link active" href="backups-faq.html">Backups &amp; FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="m3-icon-btn" data-cycle-theme aria-label="Toggle Light, Dark, or AMOLED mode" title="Switch Light / Dark / AMOLED">
+          <svg class="ico" data-cycle-theme-icon width="20" height="20" aria-hidden="true"><use href="#ic_brightness_24"/></svg>
+        </button>
+
+        <button type="button" class="theme-pill-btn" data-open-theme-sheet aria-label="Customize theme, colors, and fonts">
+          <span class="theme-swatch-dot" aria-hidden="true"></span>
+          <span class="theme-pill-label" data-theme-pill-text>Theme</span>
+        </button>
+
+        <a class="m3-btn m3-btn-filled m3-btn-sm header-cta" href="https://play.google.com/store/apps/details?id=com.phone.scanner" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.517.224-.998.609-1.33zm11.24 11.242l2.637 2.636-11.21 6.385 8.573-9.021zm3.748-2.136l2.444 1.392c.78.445.78 1.565 0 2.01l-2.444 1.392-2.69-2.69 2.69-2.104zM6.276 1.923l11.21 6.385-2.637 2.636-8.573-9.021z"/></svg>
+          Google Play
+        </a>
+
+        <button id="mobileMenuBtn" class="m3-icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#ic_menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu">
+      <nav aria-label="Mobile">
+        <a href="index.html">Overview</a>
+        <a href="tools.html">13 Tools</a>
+        <a href="features.html">Features</a>
+        <a class="active" href="backups-faq.html">Backups &amp; FAQ</a>
+      </nav>
+      <div class="mobile-menu-sub">
+        <a class="m3-chip-btn" href="privacy-policy.html">Privacy Policy</a>
+        <a class="m3-chip-btn" href="terms.html">Terms of Service</a>
+        <button type="button" class="m3-chip-btn" data-open-theme-sheet>Theme &amp; Fonts</button>
+      </div>
+      <a class="m3-btn m3-btn-filled" style="width:100%;" href="https://play.google.com/store/apps/details?id=com.phone.scanner" target="_blank" rel="noopener noreferrer">Download on Google Play</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Overview</a><span>/</span><span>Backups, Security &amp; FAQ</span></div>
+        <span class="m3-eyebrow" style="display:flex;">Safety, Storage &amp; Honest Answers</span>
+        <h1>Backups, Security &amp; FAQ</h1>
+        <p>Compare all 3 backup methods, understand how App Lock, Password Vault, and the 2-tab Recycle Bin protect your files, and read clear answers about offline limits.</p>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="m3-eyebrow">Your Files, Your Choice</span>
+          <h2>3 Flexible Backup Methods</h2>
+          <p>For your security, <strong>App Lock details and saved PDF passwords are never uploaded or included in any backup</strong>.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">Feature</th>
+                <th><svg class="ico" width="16" height="16"><use href="#ic_icon_ps_doc"/></svg> Portable Package (<code>.pszip</code>)</th>
+                <th><svg class="ico" width="16" height="16"><use href="#ic_icon_compress_pdf"/></svg> Full Archive (<code>.psbackup</code>)</th>
+                <th><svg class="ico" width="16" height="16"><use href="#ic_cloud_done_24"/></svg> Google Drive Backup &amp; Sync</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>What is stored</strong></td>
+                <td class="muted">Selected documents, originals, edit layers, OCR text &amp; referenced custom fonts.</td>
+                <td class="muted">Full library: docs, folders, PDFs, custom fonts, QR history + optional Recycle Bin &amp; App Settings.</td>
+                <td class="muted">Synced originals, edits, cleanup marks, custom fonts, source PDFs, OCR, Recycle Bin moves &amp; optional Settings/QR.</td>
+              </tr>
+              <tr>
+                <td><strong>Where it lives</strong></td>
+                <td class="muted"><code>Documents/PhoneScanner</code> (or wherever you share it).</td>
+                <td class="muted">Local phone storage or external drive you pick.</td>
+                <td class="muted">Hidden app backup space inside your own Google Drive (won&rsquo;t clutter folders).</td>
+              </tr>
+              <tr>
+                <td><strong>Editable layers?</strong></td>
+                <td class="primary-text"><strong>Yes &mdash; fully editable</strong></td>
+                <td class="primary-text"><strong>Yes (in Full Backup)</strong></td>
+                <td class="primary-text"><strong>Yes (plus cloud-only Live Search)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Best for</strong></td>
+                <td class="muted">Sharing an editable project with a colleague or keeping a single-file copy.</td>
+                <td class="muted">Offline phone transfers and periodic full local backups (Merge or Replace All).</td>
+                <td class="muted">Automatic cloud sync, freeing phone storage, and easy restore on a new phone.</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Security exclusions</strong></td>
+                <td class="muted" colspan="3"><strong>App Lock details and saved PDF passwords</strong> stay strictly on your device and are <strong>never</strong> uploaded or included in <code>.pszip</code>, <code>.psbackup</code>, or Google Drive backups.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col" style="margin-top:24px;">
+          <div class="m3-card trust-card">
+            <span class="icon-box"><svg class="ico" width="24" height="24"><use href="#ic_protect_pdf"/></svg></span>
+            <div>
+              <h3>App Lock &amp; PDF Password Vault</h3>
+              <p>Lock Phone Scanner with PIN (4&ndash;12 digits), Pattern (4+ dots), Password, or Biometrics (2-second grace delay + Forgot recovery via Fingerprint or Device Screen Lock). Saved PDF passwords stay encrypted strictly on this device.</p>
+            </div>
+          </div>
+          <div class="m3-card trust-card">
+            <span class="icon-box icon-box-secondary"><svg class="ico" width="24" height="24"><use href="#ic_restore_24"/></svg></span>
+            <div>
+              <h3>2-Tab Recycle Bin (30-Day Safety Net)</h3>
+              <p>Deleted items stay uncompressed in <strong>PS Docs</strong> for 24 hours, auto-archive to compact <code>.pszip</code> under <strong>PS Zip</strong> after 24 hours, and are deleted permanently after 30 days. You can also archive directly as <code>.pszip</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-tonal">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="m3-eyebrow">Clear Answers</span>
+          <h2>FAQ &amp; Honest Limitations</h2>
+          <p>Straightforward details on privacy, offline verification, Split &amp; Merge behavior, fonts, and device support.</p>
+        </div>
+
+        <div id="faqList" class="faq-wrap faq-list"></div>
+
+        <div class="m3-card contact-box faq-wrap" style="margin-top:36px;">
+          <h3 style="margin-bottom:8px;">Need Help or Have Feedback?</h3>
+          <p><strong>Developer / Publisher:</strong> Ayush Joshi &mdash; AJ Digital Works</p>
+          <p><strong>Support Email:</strong> <a href="mailto:aj.digital.works.apps@gmail.com">aj.digital.works.apps@gmail.com</a></p>
+          <p><strong>Legal Docs:</strong> <a href="privacy-policy.html">Privacy Policy</a> &bull; <a href="terms.html">Terms of Service</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/app-icon-round.png" alt="Phone Scanner icon" width="34" height="34" />
+            <span>Phone Scanner</span>
+          </div>
+          <p class="footer-desc">
+            Official website for the offline-first document scanner &amp; 13-tool PDF suite for Android, developed by <strong>Ayush Joshi</strong> and published by <strong>AJ Digital Works</strong>.
+          </p>
+          <div class="footer-chips">
+            <span class="mini-chip"><code>com.phone.scanner</code></span>
+            <span class="mini-chip">Android 10+</span>
+          </div>
+          <a class="m3-btn m3-btn-filled m3-btn-sm" href="https://play.google.com/store/apps/details?id=com.phone.scanner" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Deep Dive</h4>
+          <ul>
+            <li><a href="index.html#tools-explorer">Interactive 13 Tools</a></li>
+            <li><a href="index.html#appearance-lab">Live Theme &amp; Font Lab</a></li>
+            <li><a href="index.html#live-app">Live Interactive App Demo</a></li>
+            <li><a href="features.html#editing-flow">8-Stage Editing Flow</a></li>
+            <li><a href="features.html#spotlights">8 Feature Spotlights</a></li>
+            <li><a href="features.html#screenshots">App Screenshots</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Transparency</h4>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy-policy.html#google-drive">Google Drive Limited Use</a></li>
+            <li><a href="privacy-policy.html#permissions">Permissions Table</a></li>
+            <li><a href="backups-faq.html#faq">Offline Verification &amp; FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Developer &amp; Support</h4>
+          <div class="footer-support-card">
+            <span class="muted">Need help or have feedback?</span>
+            <span class="email-line">aj.digital.works.apps@gmail.com</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+              <button type="button" class="m3-btn m3-btn-tonal m3-btn-sm" data-copy-email>
+                <svg class="ico" width="14" height="14"><use href="#ic_content_copy_24"/></svg> Copy
+              </button>
+              <a class="m3-btn m3-btn-outlined m3-btn-sm" href="mailto:aj.digital.works.apps@gmail.com">Email</a>
+            </div>
+            <span class="muted" style="font-size:0.76rem;margin-top:4px;">Open-source licenses &amp; ad disclosures are available in-app under <em>About &rarr; Libraries</em> and in our Privacy Policy.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 AJ Digital Works (Ayush Joshi). Android-only native app (<code>arm64-v8a</code>).</span>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="footer-theme-status" data-open-theme-sheet title="Open live theme and font controls">
+            <span class="theme-swatch-dot" aria-hidden="true"></span>
+            <span data-theme-status-text>System &middot; Wallpaper &middot; Standard</span>
+          </button>
+          <a href="#top" style="font-weight:700;">Back to top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/icons-sprite.js"></script>
+  <script src="site.js"></script>
+  <script src="dummy-app.js"></script>
+</body>
+</html>
