@@ -836,7 +836,7 @@ p { margin: 0; }
 }
 .shot-slot {
   position: relative;
-  aspect-ratio: 9 / 18;
+  aspect-ratio: 1080 / 2246;
   border-radius: 25px;
   overflow: hidden;
   background: var(--md-sys-color-surface-container-low);

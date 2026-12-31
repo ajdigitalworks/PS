@@ -674,7 +674,7 @@
     buildAppearanceControls(appearanceLab, { compact: false });
   }
 
-  /* -------------------- Auto-detect Screenshots (Screenshot01..26) -------------------- */
+  /* -------------------- Screenshot Slot Image Loading -------------------- */
   function attachShotSlotListeners(slot) {
     const img = slot.querySelector("img");
     if (!img) return;
@@ -710,7 +710,7 @@
           heroImg.src = src;
         }
         if (heroTitle) heroTitle.textContent = label;
-        if (heroFile) heroFile.textContent = src.split("/").pop();
+        if (heroFile) heroFile.textContent = "";
       });
     });
   }
@@ -1211,11 +1211,11 @@
       if (useSrc) {
         phoneImg.alt = `Phone Scanner — ${useCap}`;
         phoneImg.src = useSrc;
-        phoneCap.textContent = `${useCap} (${useSrc.split("/").pop()})`;
+        phoneCap.textContent = useCap;
       } else {
         phoneImg.removeAttribute("src");
         phoneImg.alt = "";
-        phoneCap.textContent = `${useCap} (capture pending)`;
+        phoneCap.textContent = useCap;
       }
       if (altBtn) {
         if (tab.altShot) {

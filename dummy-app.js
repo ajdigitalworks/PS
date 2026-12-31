@@ -33,8 +33,7 @@
     function openLightbox(idx) {
       lbIndex = (idx + galleryCards.length) % galleryCards.length;
       const card = galleryCards[lbIndex];
-      const title = card.querySelector(".gallery-meta h4")?.textContent || "Screenshot";
-      const file = card.querySelector(".gallery-meta code")?.textContent || "";
+      const title = card.querySelector(".gallery-meta h4")?.textContent || "App Screen";
       const desc = card.querySelector(".desc")?.textContent || "";
       const img = card.querySelector("img");
       const loaded = img && img.naturalWidth > 0;
@@ -45,12 +44,12 @@
       lbBackdrop.innerHTML = `
         <div class="m3-dialog" role="dialog" aria-modal="true" style="max-width:540px;" aria-label="${title}">
           <div class="m3-dialog-head">
-            <div><h3>${title}</h3><p class="m3-dialog-sub">${file}</p></div>
+            <div><h3>${title}</h3><p class="m3-dialog-sub">Screen ${lbIndex + 1} of ${galleryCards.length}</p></div>
             <button type="button" class="m3-icon-btn" data-lb-close aria-label="Close">${ico("ic_close_24", 20)}</button>
           </div>
           <div class="m3-dialog-body">
             <div class="lightbox-img-box">
-              ${loaded ? `<img src="${img.src}" alt="${title}" />` : `<p class="muted" style="padding:36px 16px;text-align:center;">Capture pending: drop <code>${file}</code> into <code>screenshots/</code> to load it automatically.</p>`}
+              ${loaded ? `<img src="${img.src}" alt="${title}" />` : `<p class="muted" style="padding:36px 16px;text-align:center;">Preview unavailable.</p>`}
             </div>
             ${desc ? `<p class="muted" style="font-size:0.86rem;text-align:center;">${desc}</p>` : ""}
           </div>
