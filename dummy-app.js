@@ -137,7 +137,7 @@
     if (!skipRender) render();
   }
 
-  /* -------------------- Real 1:1 Demo Data (Matches Screenshot02.png & Adapters) -------------------- */
+  /* -------------------- Real 1:1 Demo Data (Matches Screenshot01_Home_Recent.png & Adapters) -------------------- */
   const DOCS = [
     { id: "d1", name: "PS_Scan_20261228_174532", folder: null, pages: 2, size: "10.0 MB", bytes: 10.0, date: "28 Dec, 05:45 PM", drive: "done", sig: true, ocr: "Monthly utility bill summary and payment confirmation receipt." },
     { id: "d2", name: "PS_Scan_20261230_134312", folder: "Office", pages: 6, size: "30.3 MB", bytes: 30.3, date: "30 Dec, 01:43 PM", drive: "done", sig: false, ocr: "Quarterly project report with budget breakdown and milestones." },
