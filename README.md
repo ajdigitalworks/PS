@@ -3,7 +3,7 @@
 Built cleanly in `copy_review/website_v3/` leaving both `copy_review/website/` and `copy_review/website_v2/` completely untouched.
 
 ## What Makes v3 the Sweet Spot
-- **100% Authentic Real App Screenshots Everywhere**: Hero, Tools, Features, and Gallery keep genuine captured app PNGs (`Screenshot01–10.png` + optional `11–18.png`) with a crisp **Full-Screen Gallery Lightbox** (`←` / `→` / `Esc`).
+- **100% Authentic Real App Screenshots Everywhere**: Hero, Tools, Features, and Gallery display all 26 content-named real app PNGs (`Screenshot01`–`Screenshot18` core flow + `Screenshot19`–`Screenshot26` bonus captures) with a crisp **Full-Screen Gallery Lightbox** (`←` / `→` / `Esc`).
 - **Faithful 5-Activity Interactive Dummy App (`#live-app` — `dummy-app.js` + `dummy-app.css`)**:
   - Real Android Material You 3 phone bezel with **Enter Full Screen** mode (desktop: centered bezel + quick-jump controls rail; mobile: true `100vw × 100dvh` native-app experience).
   - True `1×` live **Font Size** scaling (`75%–130%` via `--font-scale` + `em` inside the frame) with smooth drag slider, plus live sync across the entire website.
