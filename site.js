@@ -28,8 +28,8 @@
       subtitle: "Text scaling, Liberation Serif default, and custom fonts",
       items: [
         ["Font Size (Follow System & 7 Steps)", "Keep Follow System on to match system text size, or turn it off to pick from 7 presets: Smallest (75%), Small (85%), Compact (92%), Default (100%), Medium Large (110%), Large (120%), and Largest (130%)."],
-        ["Font Style & Liberation Serif", "Phone Scanner starts with Liberation Serif for a clean, readable look. Toggle Follow System on anytime, or browse System Fonts, all 14 Built-in Fonts (bundled right on this site too!), and imported My Fonts in the app."],
-        ["Custom Font Import (.ttf, .otf & .zip)", "Inside the Android app, open or share any .ttf/.otf file straight from your file manager to preview it live over that app with English/Hindi testing, duplicate detection, and one-tap Apply Now."],
+        ["Font Style & Liberation Serif", "Phone Scanner starts with Liberation Serif for a clean, readable look. Toggle Follow System on anytime, or browse System Fonts, all 14 built-in fonts (available to preview right on this site), and your imported fonts in the app."],
+        ["Custom Font Import (.ttf, .otf & .zip)", "Inside the Android app, open or share any .ttf, .otf, or .zip font file from your file manager to preview it live with English and Hindi sample text, duplicate checks, and one-tap Apply Now."],
         ["Live Preview Box", "The preview line updates instantly — and on this website, every change also applies live across Home, Tools, Features, Backups, Privacy Policy, and Terms."]
       ]
     }
@@ -188,7 +188,7 @@
 
     openModal({
       title: "Select Font Style",
-      subtitle: "14 bundled built-in fonts — Liberation Serif is app default",
+      subtitle: "14 built-in fonts — Liberation Serif is the app default",
       icon: "ic_cat_font_typography",
       sheet: true,
       bodyHtml: `
@@ -722,8 +722,8 @@
       shortName: "Open PDF", name: "Open PDF (Read Only)",
       subtitle: "Smooth reading, offline signature checks & Drive save",
       hints: [
-        ["No Copy or Import", "Open any PDF from Phone Storage or Google Drive (PhoneScanner/PDFs) straight in PDF Reader."],
-        ["Digital Signature Check (Green Tick)", "Signed PDFs prompt to verify offline — green tick (valid), amber (warning), or red (invalid). Tap any signature box for details or Add to Trust Center, and print verified PDFs with the green tick."],
+        ["No Copy or Import", "Open any PDF directly from phone storage or Google Drive (PhoneScanner/PDFs) without making duplicate copies."],
+        ["Digital Signature Check (Green Tick)", "Signed PDFs prompt for instant offline verification — green tick (valid), amber (warning), or red (invalid). Tap any signature box for details, add certificates to your Trust Center, or print with the verified green tick."],
         ["Save to Google Drive", "Tap ⋮ → Save to Google Drive to store the current PDF in PhoneScanner/PDFs (unchanged copies and duplicate names are handled safely)."],
         ["Drawer Tabs or New Window", "Switch open PDFs from the left drawer, or enable Open PDFs in New Window in Settings to compare files side by side."],
         ["Search, Copy & Quick Jump", "Long-press digital or OCR text to Copy or Share, search across all pages offline, and drag the right scroll bar or tap its badge to jump straight to a page."]
@@ -734,7 +734,7 @@
       shortName: "Edit PDF", name: "Edit PDF",
       subtitle: "Import any PDF as a fully editable layered project",
       hints: [
-        ["3 Import Quality Options", "Import PDF pages at Normal (2.0×), High (3.5×), or Ultra (6.0×) quality depending on detail needs."],
+        ["3 Import Quality Options", "Import pages at Normal (2.0×), High (3.5×), or Ultra (6.0×) clarity — ideal for everything from quick drafts to fine print."],
         ["Full Layered Editing", "Crop, rotate, dewarp, filter, draw with Brush, run Magic Clean, add curved text, or drag to reorder pages."],
         ["Signed PDF Safety Warning", "Importing a digitally signed PDF warns you first that the new editable copy will be unsigned — your original PDF stays untouched."]
       ]
@@ -744,7 +744,7 @@
       shortName: "Images → PDF", name: "Create PDF from Images",
       subtitle: "Turn gallery photos into an editable document",
       hints: [
-        ["Pick One or Many Photos", "Select one or more photos from your gallery to create a brand-new project inside the Viewer."],
+        ["Pick One or Many Photos", "Select one or more gallery photos to start a new editable document in the Viewer."],
         ["Ready for Enhancement", "Crop corners with the zoom magnifier, apply 6 filters (Apply All supported), reorder pages, or run offline OCR."],
         ["Hidden Original Copy", "Each imported photo stays saved as a hidden original so you can readjust edits anytime before exporting."]
       ]
@@ -752,7 +752,7 @@
     {
       id: 4, cat: "view", group: "View, Edit & Merge", icon: "ic_split_merge", mini: "ic_icon_pdf_split", miniLabel: "Checkboxes + Parts",
       shortName: "Split & Merge", name: "Split & Merge PDF",
-      subtitle: "Combine multiple PDFs or split via From–To part rows",
+      subtitle: "Combine multiple PDFs, pick pages, or split into separate parts",
       hints: [
         ["Combine Multiple Sources", "Tap + to mix PDFs from device storage and your Phone Scanner library, including password-protected files."],
         ["Pick Pages or Split Parts", "Use checkboxes (or Select All / Deselect All) to pick pages, or split a PDF into parts with From–To rows (Add Split Part)."],
@@ -763,7 +763,7 @@
     {
       id: 5, cat: "optimize", group: "Optimize & Compress", icon: "ic_compress_pdf", mini: "ic_icon_compress_pdf", miniLabel: "Live Estimate",
       shortName: "Compress PDF", name: "Compress PDF",
-      subtitle: "Shrink large PDFs offline with vector text intact",
+      subtitle: "Shrink large PDFs offline while keeping text sharp and selectable",
       hints: [
         ["Page Analysis & Live Estimate", "Pick any PDF from your device to review page analysis and live estimated output size before saving."],
         ["Offline Compression", "Choose your compression level to shrink file size completely offline while keeping text readable."],
@@ -771,27 +771,27 @@
       ]
     },
     {
-      id: 6, cat: "optimize", group: "Optimize & Compress", icon: "ic_compress_image", mini: "ic_icon_compress_image", miniLabel: "KB/MB + EXIF Strip",
+      id: 6, cat: "optimize", group: "Optimize & Compress", icon: "ic_compress_image", mini: "ic_icon_compress_image", miniLabel: "KB/MB Target + EXIF Strip",
       shortName: "Compress Image", name: "Compress Image",
-      subtitle: "Exact KB/MB targets for portals, plus EXIF & GPS strip",
+      subtitle: "Hit exact KB/MB limits for online forms and strip photo metadata",
       hints: [
         ["Target Size or Quality Mode", "Enter an exact KB/MB limit for online forms, or tune quality and pixel size manually."],
         ["Lock Aspect Ratio", "Resize cleanly without stretching. PNG stays lossless by adjusting dimensions only."],
-        ["Remove Photo Details (EXIF) & GPS", "Strip camera details and GPS location tags before sharing images publicly."],
+        ["Remove Camera Data (EXIF) & GPS", "Strip camera details and GPS location tags before sharing images publicly."],
         ["Crop & Filter First", "Crop or apply a filter before compressing. Saved images go to Pictures/PhoneScanner."]
       ]
     },
     {
       id: 7, cat: "sign", group: "Sign, Stamp & Protect", icon: "ic_sign_pdf", mini: "ic_draw_signature_24", miniLabel: "Visual eSign",
       shortName: "Sign PDF", name: "Sign PDF (Visual eSign)",
-      subtitle: "Draw or scan signatures on paper with crisp text intact",
+      subtitle: "Draw or scan signatures, add today’s date, and keep text sharp",
       hints: [
-        ["Draw or Scan From Paper", "Sign with your finger or stylus, or snap a photo of your signature on plain white paper (Auto-Capture glow + quick crop for a transparent cutout)."],
+        ["Draw or Scan From Paper", "Sign with your finger or stylus, or capture your signature on white paper with auto-capture and quick crop for a clean transparent cutout. Add today’s DD/MM/YYYY date stamp anytime."],
         ["Saved Signature Library", "Save signatures you use often to sign future forms in seconds."],
         ["Color, Resize & Nudge Wheel", "Pick ink color, resize or rotate freely, and use the nudge wheel for exact placement."],
         ["Apply to Multiple Pages", "Place your signature once and repeat it in the exact same spot on selected pages or the whole PDF."]
       ],
-      note: "This places a visual eSign image while keeping original text and links intact — it is not a certificate-based DSC or Aadhaar eSign. To verify an already digitally signed PDF offline, open it in PDF Reader."
+      note: "Good to know: Sign PDF places a visual signature or date stamp image while keeping original text and links intact. It is not a certificate-based DSC or Aadhaar eSign. To verify an already digitally signed PDF offline, open it in PDF Reader."
     },
     {
       id: 8, cat: "sign", group: "Sign, Stamp & Protect", icon: "ic_ps_watermark", mini: "ic_icon_pdf", miniLabel: "Dotted Halftone",
@@ -799,7 +799,7 @@
       subtitle: "Custom font text or logo with print-safe halftone dots",
       hints: [
         ["Text or Logo Source", "Use custom text with any built-in or imported .ttf/.otf font, or pick a transparent PNG logo."],
-        ["Print-Safe Dotted Halftone", "Turn on halftone dots for subtle security watermarks that stay readable even when printed."],
+        ["Print-Safe Dotted Halftone", "Enable dotted halftones for subtle security watermarks that stay legible on both screens and paper prints."],
         ["Live Placement & Style", "Adjust rotation, opacity, spacing, tiling, and color right on the live page preview."],
         ["Choose Exact Pages", "Open Pages to stamp all pages, only odd/even pages, or a custom page range."]
       ]
@@ -810,7 +810,7 @@
       subtitle: "Tidy numbering, dates & titles with safe margins",
       hints: [
         ["Automatic Page Numbers", "Add patterns like Page 1 of N with your preferred starting number."],
-        ["Left, Center & Right Slots", "Combine headers, footers, titles, and dates together in one quick pass."],
+        ["Left, Center & Right Slots", "Combine headers, footers, titles, and dates together in one step."],
         ["Safe Margins & Custom Fonts", "Tune margins so text never crowds page content, and style with your imported fonts."],
         ["Flexible Page Targeting", "Skip cover pages, stamp only odd/even pages, or target a custom range."]
       ]
@@ -822,7 +822,7 @@
       hints: [
         ["128-bit AES Password Lock", "Lock any PDF with a strong password and optional Print or Copy restrictions."],
         ["Unlock With Password Vault", "Remove protection using the PDF password or a saved on-device Password Vault entry."],
-        ["Save Copy or Share", "Exports a clean new PDF or lets you share immediately while leaving the source unchanged."]
+        ["Save Copy or Share", "Save a clean copy or share right away while leaving the original PDF untouched."]
       ]
     },
     {
@@ -830,7 +830,7 @@
       shortName: "Extract OCR", name: "Extract Text (OCR)",
       subtitle: "Private on-device English & Hindi text recognition",
       hints: [
-        ["Runs Offline on Phone", "Text recognition runs completely offline — no pages are uploaded for OCR."],
+        ["100% On-Device OCR", "Text recognition runs completely offline — no pages are uploaded for OCR."],
         ["English & Bilingual Hindi", "Choose English + Handwriting Boost or Hindi + English in Settings, or switch per document."],
         ["Preview & Select Pages", "Tap or long-press pages to check text, copy snippets, or export only chosen pages."],
         ["Clean .txt & .docx Files", "Exports are saved inside Documents/PhoneScanner/Extracted OCR Data."]
@@ -844,7 +844,7 @@
         ["Single or Front & Back", "Scan just one side, or capture both sides sequentially with guide frames."],
         ["Auto-Capture & Separate Crop", "Hold steady for auto-capture, then adjust corners, rotation, and filter for each side independently."],
         ["Front & Back on One A4 Sheet", "Place both sides onto one 300 DPI A4 sheet at true card dimensions for easy printing."],
-        ["Quick Mode Switch", "Use the top-left button anytime to hop over to Document or QR scanning."]
+        ["Quick Mode Switch", "Use the top-left button anytime to switch directly to Document or QR scanning."]
       ]
     },
     {
@@ -1056,183 +1056,6 @@
     render();
   });
 
-  /* -------------------- All 5 Settings Tabs Showcase (index.html) -------------------- */
-  const settingsShowcase = document.getElementById("settingsShowcase");
-  if (settingsShowcase) {
-    const TABS = [
-      {
-        id: "display", label: "Display", icon: "ic_nav_display",
-        header: "Appearance, Fonts & Rotation",
-        shot: "screenshots/Screenshot14_Settings_Display_Appearance.png", shotLabel: "Settings → Display",
-        altShot: "screenshots/Screenshot15_Settings_Display_Fonts_Rotation.png", altLabel: "Fonts & Rotation",
-        groups: [
-          {
-            title: "Appearance", icon: "ic_cat_appearance",
-            rows: [
-              ["ic_brightness_24", "Theme Mode", "Follow System, Light, or Dark mode independently"],
-              ["ic_dark_mode_24", "AMOLED Pure Black", "True #000000 surfaces in Dark mode to save OLED battery"],
-              ["ic_palette_24", "Color Palette & Style", "Wallpaper colors or 35 presets + 5 Palette Styles + 3 Contrast Levels"]
-            ]
-          },
-          {
-            title: "Font Size, Style & Rotation", icon: "ic_cat_font_typography",
-            rows: [
-              ["ic_text_size_24px", "7 Font Sizes + 14 Built-in Fonts", "75%–130% slider, Liberation Serif default & .ttf/.otf/.zip live import"],
-              ["ic_mobile_lock_landscape_24px", "Smart Rotation", "Phone-friendly Portrait default with independent Landscape in PDF Reader"]
-            ]
-          }
-        ]
-      },
-      {
-        id: "docs", label: "Docs", icon: "ic_nav_docs",
-        header: "Document Settings & OCR",
-        shot: "screenshots/Screenshot13_OCR_Result_EN_HI.png", shotLabel: "OCR Result (EN + HI)",
-        altShot: "screenshots/Screenshot25_OCR_Extract_Page_List.png", altLabel: "OCR Page List",
-        groups: [
-          {
-            title: "Document Settings", icon: "ic_cat_document_settings",
-            rows: [
-              ["ic_icon_pdf_open", "Import / Export / Saving Quality", "Set Normal (2.0×), High (3.5×), Ultra (6.0×), or Ask every time independently"],
-              ["ic_resize_24px", "Default Page Size & Shared PDF", "AutoFit (fast reuse), A4, A3, Legal, Letter, plus reader vs editor default"],
-              ["ic_layers_24", "Open PDFs in New Window", "Compare PDFs side by side in Recent Apps, or use Drawer Tabs in one window"]
-            ]
-          },
-          {
-            title: "OCR & Search", icon: "ic_cat_ocr_search",
-            rows: [
-              ["ic_ocr_bilingual_24", "OCR Language Engine", "English + Handwriting Boost or Hindi + English (100% offline)"],
-              ["ic_search_24", "Auto-OCR New PDFs", "Default background OCR for new scans, imports & merges (existing files untouched)"]
-            ]
-          }
-        ]
-      },
-      {
-        id: "notices", label: "Notices", icon: "ic_nav_notices",
-        header: "Welcome Guide, Hints & Warnings",
-        shot: null, shotLabel: "Settings → Notices",
-        groups: [
-          {
-            title: "Welcome & Feature Hints", icon: "ic_info_24",
-            rows: [
-              ["ic_help_24", "Replay 4-Slide Welcome Guide", "Re-open the quick starter guide on next app launch anytime"],
-              ["ic_history_24", "21 Dismissible Feature Hints", "Grouped Core & PS Tools tips — manage individually or reset dismissed hints"]
-            ]
-          },
-          {
-            title: "Independent Safety Notices", icon: "ic_notifications_24",
-            rows: [
-              ["ic_draw_signature_24", "Visual Signature Notice", "Explains visual eSign vs cryptographic DSC/Aadhaar eSign in Sign PDF"],
-              ["ic_crop_24", "Crop Reset Warning", "Warns before resetting Brush strokes or Resize layout — never disabled by hints toggle"]
-            ]
-          }
-        ]
-      },
-      {
-        id: "security", label: "Security", icon: "ic_nav_security",
-        header: "Security, Vault & Trust Center",
-        shot: "screenshots/Screenshot16_Settings_Security.png", shotLabel: "Settings → Security",
-        groups: [
-          {
-            title: "Security & Passwords", icon: "ic_nav_security",
-            rows: [
-              ["ic_cat_passwords_vault", "PDF Password Vault", "Encrypted on-device storage protected by Fingerprint / Device Lock — never synced"],
-              ["ic_sig_verified_24", "Trusted Certificates", "Personal offline Trust Center (.cer/.crt/.pem/.der up to 1 MB) alongside 4 CCA India CAs"],
-              ["ic_lock_24", "App Lock & Forgot Recovery", "PIN, Pattern, Password, or Biometrics with 2s grace delay & recovery via Screen Lock"]
-            ]
-          }
-        ]
-      },
-      {
-        id: "backup", label: "Backup", icon: "ic_nav_backup",
-        header: "Backup, Restore & Optional Drive",
-        shot: "screenshots/Screenshot17_Settings_Backup_Drive.png", shotLabel: "Settings → Backup",
-        groups: [
-          {
-            title: "Backup & Restore", icon: "ic_cat_backup_restore",
-            rows: [
-              ["ic_cloud_24", "Google Drive Backup & Sync", "100% opt-in hidden backup space, 4 quality presets, Wi-Fi only & cloud-only search"],
-              ["ic_save", "Full Backup (.psbackup)", "Offline archive of docs, folders, PDFs, custom fonts & optional QR/Settings"],
-              ["ic_icon_ps_doc", "Restore & Import .pszip", "Merge or Replace All safely, plus single-document editable .pszip import"]
-            ]
-          }
-        ]
-      }
-    ];
-
-    const bodyEl = settingsShowcase.querySelector("[data-settings-body]");
-    const barTitle = settingsShowcase.querySelector("[data-settings-title]");
-    const navEl = settingsShowcase.querySelector("[data-settings-nav]");
-    const phoneSlot = settingsShowcase.querySelector("[data-settings-phone]");
-    const phoneImg = phoneSlot.querySelector("img");
-    const phoneCap = settingsShowcase.querySelector("[data-settings-caption]");
-    const altBtn = settingsShowcase.querySelector("[data-settings-alt]");
-    let activeTab = "display";
-    let showingAlt = false;
-
-    function renderTab() {
-      const tab = TABS.find((t) => t.id === activeTab) || TABS[0];
-      barTitle.textContent = tab.header;
-
-      bodyEl.innerHTML = tab.groups.map((g) => `
-        <div>
-          <div class="tool-group-label" style="margin-bottom:6px;">${ico(g.icon, 16)}<span>${g.title}</span></div>
-          <div class="m3-settings-card">
-            ${g.rows.map(([ic, title, sub], i) => `
-              ${i > 0 ? '<div class="m3-settings-divider"></div>' : ""}
-              <div class="m3-settings-row">
-                <span class="m3-row-icon">${ico(ic, 21)}</span>
-                <div class="m3-row-body">
-                  <span class="m3-row-title" style="font-size:0.93rem;">${title}</span>
-                  <span class="m3-row-sub">${sub}</span>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `).join("");
-
-      navEl.innerHTML = TABS.map((t) => `
-        <button type="button" class="snav-btn" role="tab" data-stab="${t.id}" aria-selected="${String(t.id === activeTab)}">
-          <span class="snav-pill">${ico(t.icon, 20)}</span>
-          <span>${t.label}</span>
-        </button>
-      `).join("");
-      navEl.querySelectorAll("[data-stab]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeTab = btn.getAttribute("data-stab");
-          showingAlt = false;
-          renderTab();
-        });
-      });
-
-      const useSrc = showingAlt && tab.altShot ? tab.altShot : tab.shot;
-      const useCap = showingAlt && tab.altLabel ? tab.altLabel : tab.shotLabel;
-      phoneSlot.classList.remove("has-img");
-      if (useSrc) {
-        phoneImg.alt = `Phone Scanner — ${useCap}`;
-        phoneImg.src = useSrc;
-        phoneCap.textContent = useCap;
-      } else {
-        phoneImg.removeAttribute("src");
-        phoneImg.alt = "";
-        phoneCap.textContent = useCap;
-      }
-      if (altBtn) {
-        if (tab.altShot) {
-          altBtn.style.display = "inline-flex";
-          altBtn.textContent = showingAlt ? `View ${tab.shotLabel}` : `View ${tab.altLabel}`;
-        } else {
-          altBtn.style.display = "none";
-        }
-      }
-    }
-
-    if (altBtn) {
-      altBtn.addEventListener("click", () => { showingAlt = !showingAlt; renderTab(); });
-    }
-    renderTab();
-  }
-
   /* -------------------- Interactive 8-Stage Safe Editing Flow (index.html & features.html) -------------------- */
   const flowList = document.getElementById("flowStepsList");
   if (flowList) {
@@ -1246,12 +1069,12 @@
       {
         num: 2, short: "Crop, 90° Rotate & Dewarp", tag: "Rebuilds Fresh",
         title: "2. Crop, 90° Rotation & Dewarp Layer",
-        desc: "Corner positions, 90° rotation, and curved-page Dewarp settings are saved separately. Whenever you adjust corners or toggle Dewarp, the page rebuilds fresh and sharp from the original copy.",
+        desc: "Corner positions, 90° rotation, and curved-page Dewarp settings are stored separately. Whenever you adjust corners or toggle Dewarp, the page rebuilds cleanly from the original copy.",
         extra: "Tip: Drag corners with the zoom magnifier for crisp edge alignment."
       },
       {
         num: 3, short: "Filter Layer (6 Presets)", tag: "Zero Quality Loss",
-        title: "3. Filter Layer — 6 Native C++17 Presets",
+        title: "3. Filter Layer — 6 Built-In Presets",
         desc: "Choose Original, AI Color, Soft Color, OCR Crisp, AI B&W, or Grayscale. Filters apply fresh to the clean cropped and dewarped photo, so switching repeatedly never reduces sharpness.",
         extra: "Tip: Use Apply All to update every page in the background while you keep working."
       },
@@ -1271,7 +1094,7 @@
         num: 6, short: "Floating Text & Custom Fonts", tag: "8 Style Tabs",
         title: "6. Floating Text & Custom Font Layer",
         desc: "Every text box, label, or curved title stays editable on top of all visual layers with imported .ttf/.otf/.zip fonts and 8 style tabs: Format, Stroke, Shadow, Spacing, Curve (-360° to +360°), Background, Border, and Blend.",
-        extra: "Benefit: Double-tap any text box later to adjust wording anytime."
+        extra: "Benefit: Double-tap any text box later to edit wording or styling anytime."
       },
       {
         num: 7, short: "On-Device OCR Layer", tag: "Reads Unfiltered Page",
@@ -1282,8 +1105,8 @@
       {
         num: 8, short: "Final Export & Fast Reuse", tag: "Searchable PDF",
         title: "8. Final Export & Fast Reuse",
-        desc: "At export time, all layers and searchable OCR text combine into your final PDF. At High quality with AutoFit, already-ready pages are reused quickly with zero quality loss.",
-        extra: "Offline by default — Google Drive backup is 100% optional."
+        desc: "At export time, all layers and searchable OCR text combine into your final PDF. Ready-to-use pages are reused automatically at High quality (AutoFit) for faster exports with zero quality loss.",
+        extra: "Privacy: Exports run offline on your device; Google Drive backup stays completely optional."
       }
     ];
 
@@ -1324,7 +1147,7 @@
     const faqs = [
       {
         q: "Are my documents and personal files uploaded anywhere?",
-        a: "No. Phone Scanner is offline by default — scanning, editing, OCR, compression, visual signing, digital signature verification, and local backups all run on your phone. Google Drive backup and PDF uploads are 100% optional, and nothing leaves your device unless you sign in and turn them on."
+        a: "No. Scanning, editing, OCR, compression, visual signing, digital signature verification, and local backups all run on your phone. Google Drive backup and PDF uploads are completely opt-in — nothing leaves your device unless you sign in and enable them."
       },
       {
         q: "Can Phone Scanner check online if a digital signature certificate was later cancelled?",
@@ -1332,7 +1155,7 @@
       },
       {
         q: "Is Sign PDF the same as a DSC or Aadhaar eSign?",
-        a: "No. Sign PDF adds a crisp, transparent visual eSign image (drawn or scanned from paper) while keeping original PDF text and links intact. It is not a certificate-based digital signature like DSC or Aadhaar eSign. To verify an already digitally signed PDF offline, open it in PDF Reader."
+        a: "No. Sign PDF places a transparent visual signature (drawn or scanned from paper) or today’s date stamp while keeping original PDF text and links intact. It is not a certificate-based digital signature like DSC or Aadhaar eSign. To verify an already digitally signed PDF offline, open it in PDF Reader."
       },
       {
         q: "What happens to my App Lock and saved PDF passwords if I uninstall or clear app data?",
@@ -1344,7 +1167,7 @@
       },
       {
         q: "How are digitally signed PDFs larger than 100 MB displayed?",
-        a: "For signed PDFs up to 100 MB, Phone Scanner clears away the yellow \"?\" / \"Not Verified\" stamp so the verified green tick or red mark shows crisply. Larger files over 100 MB show a compact badge in the corner instead."
+        a: "For signed PDFs up to 100 MB, Phone Scanner replaces the yellow \"?\" / \"Not Verified\" stamp with a clear green tick or red mark. Larger files over 100 MB display a compact verification badge in the corner instead."
       },
       {
         q: "Does Split & Merge support typing comma-separated ranges like 1-3, 5, 8-10?",
@@ -1352,7 +1175,7 @@
       },
       {
         q: "Can I use my own custom fonts for the app interface and text overlays?",
-        a: "Yes! Phone Scanner ships with Liberation Serif as default plus 13 more built-in fonts (14 total). You can also open or share any .ttf, .otf, or .zip font pack from your file manager to preview it live and import it into My Fonts."
+        a: "Yes. Phone Scanner ships with Liberation Serif as the default font, plus 13 more built-in fonts (14 total). You can also open or share any .ttf, .otf, or .zip font pack from your file manager to preview it live and import it into My Fonts."
       },
       {
         q: "How do permissions and ads work in Phone Scanner?",
@@ -1360,7 +1183,7 @@
       },
       {
         q: "Which devices are supported?",
-        a: "Phone Scanner is built natively for Android 10+ (API 29+, arm64-v8a) phones, tablets, and book-style foldables. It is an Android-only app."
+        a: "Phone Scanner is built natively for Android 10+ (API 29+, arm64-v8a) phones, tablets, and book-style foldables. It is currently available exclusively on Android."
       }
     ];
     faqList.innerHTML = faqs.map((item, idx) => `

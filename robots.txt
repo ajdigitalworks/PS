@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ajdigitalworksapps.github.io/PhoneScanner/sitemap.xml
+Sitemap: https://ajdigitalworks.github.io/PS/sitemap.xml

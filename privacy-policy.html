@@ -4,14 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Phone Scanner</title>
-  <meta name="description" content="Privacy Policy for Phone Scanner (com.phone.scanner) by AJ Digital Works / Ayush Joshi." />
+  <meta name="description" content="Learn how Phone Scanner processes documents offline on Android, handles permissions, optional Google Drive backups, and Google AdMob ads." />
   <meta name="theme-color" content="#f8f9ff" />
   <meta property="og:title" content="Privacy Policy — Phone Scanner" />
-  <meta property="og:description" content="Official Privacy Policy for Phone Scanner (com.phone.scanner)." />
+  <meta property="og:description" content="Privacy Policy for Phone Scanner — offline-first document scanning, optional Google Drive backup, permissions, and privacy controls." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ajdigitalworksapps.github.io/PhoneScanner/privacy-policy.html" />
-  <meta property="og:image" content="https://ajdigitalworksapps.github.io/PhoneScanner/assets/app-icon.png" />
-  <link rel="canonical" href="https://ajdigitalworksapps.github.io/PhoneScanner/privacy-policy.html" />
+  <meta property="og:url" content="https://ajdigitalworks.github.io/PS/privacy-policy.html" />
+  <meta property="og:image" content="https://ajdigitalworks.github.io/PS/assets/app-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ajdigitalworks.github.io/PS/assets/app-icon.png" />
+  <link rel="canonical" href="https://ajdigitalworks.github.io/PS/privacy-policy.html" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="assets/app-icon-round.png" />
   <link rel="apple-touch-icon" href="assets/app-icon.png" />
@@ -77,9 +79,9 @@
         <div class="breadcrumb"><a href="index.html">Overview</a><span>/</span><span>Legal</span><span>/</span><span>Privacy Policy</span></div>
         <div class="legal-hero-top">
           <div>
-            <span class="m3-eyebrow" style="display:flex;">Official Legal Documentation</span>
+            <span class="m3-eyebrow" style="display:flex;">Legal</span>
             <h1>Privacy Policy</h1>
-            <p>How Phone Scanner handles local processing, permissions, optional Google Drive sync, AdMob, and your privacy rights. Every website theme, color, contrast &amp; font setting applies right here too.</p>
+            <p>How Phone Scanner handles on-device processing, permissions, optional Google Drive backup, Google AdMob advertising, and your privacy rights.</p>
           </div>
           <nav class="legal-switcher" aria-label="Legal documents">
             <a class="active" href="privacy-policy.html">Privacy Policy</a>
@@ -89,8 +91,8 @@
         <div class="legal-meta-chips">
           <span class="mini-chip">App: Phone Scanner (com.phone.scanner)</span>
           <span class="mini-chip">Publisher: AJ Digital Works (Ayush Joshi)</span>
-          <span class="mini-chip">Effective: December 28, 2026</span>
-          <span class="mini-chip">Last Updated: December 28, 2026</span>
+          <span class="mini-chip">Effective: December 31, 2026</span>
+          <span class="mini-chip">Last Updated: December 31, 2026</span>
         </div>
       </div>
     </section>
@@ -172,15 +174,15 @@
       </p>
       <ul>
         <li><strong>Scanned pages, images, and PDFs:</strong> Documents you capture with the camera or import using Android&rsquo;s photo/file picker, including thumbnails, page order, folder organization, annotations, watermarks, headers/footers, and recycle bin items.</li>
-        <li><strong>On-device OCR text:</strong> Text extracted from scanned pages or imported files using bundled on-device recognition models (PP-OCRv5 via ONNX Runtime).</li>
+        <li><strong>On-device OCR text:</strong> Text extracted from scanned pages or imported files using bundled offline recognition engines, plus any <code>.txt</code> or <code>.docx</code> OCR files you choose to export.</li>
         <li><strong>QR &amp; barcode history:</strong> Codes you scan or generate using the offline ZXing library, if saved in your local history.</li>
         <li><strong>Signatures, stamps, and trusted certificates:</strong> Drawn or imported signature images, PDF stamps, and certificates you choose to add to your local signature/trust library for PDF signing and offline signature inspection.</li>
-        <li><strong>Imported fonts &amp; local backups:</strong> Custom font files (<code>.ttf</code>/<code>.otf</code>) and editable <code>.pszip</code> backup archives you import or export.</li>
+        <li><strong>Imported fonts &amp; local backups:</strong> Custom font files (<code>.ttf</code>, <code>.otf</code>, and <code>.zip</code> font packs), editable <code>.pszip</code> packages, and full local <code>.psbackup</code> archives you import or export.</li>
         <li><strong>App preferences &amp; security vaults:</strong> Display settings, theme, rotation settings, and—if enabled—saved PDF passwords and App Lock secrets stored locally in encrypted vault files. These security vaults are strictly excluded from Android cloud backup, device transfer, and Google Drive sync.</li>
         <li><strong>Biometric authentication:</strong> If you enable App Lock with biometrics or your device screen lock, authentication is handled entirely by Android&rsquo;s system <code>BiometricPrompt</code>. Phone Scanner never accesses or stores your fingerprint, face data, or device passcode.</li>
       </ul>
       <p>
-        Exported files (such as PDFs, compressed images saved to <code>Pictures/PhoneScanner</code>, or <code>.pszip</code> packages) are written only when you initiate a save, print, or share action.
+        Exported files&mdash;such as PDFs and <code>.pszip</code>/<code>.psbackup</code> archives saved to <code>Documents/PhoneScanner</code> or a folder you choose, OCR text exports saved to <code>Documents/PhoneScanner/Extracted OCR Data</code>, or compressed images saved to <code>Pictures/PhoneScanner</code>&mdash;are written only when you initiate a save, print, or share action.
       </p>
 
       <h2 id="google-drive">3. Optional Google Drive Backup &amp; Sync</h2>
@@ -272,11 +274,15 @@
             </tr>
             <tr>
               <td><strong>Photos &amp; Files</strong><br /><em>No storage permission needed</em></td>
-              <td>Uses Android&rsquo;s built-in photo and document picker so the App accesses only the specific images, PDFs, fonts, or <code>.pszip</code> files you select—never your entire storage library.</td>
+              <td>Uses Android&rsquo;s built-in photo and document picker so the App accesses only the specific images, PDFs, fonts (<code>.ttf</code>/<code>.otf</code>/<code>.zip</code>), or backup files (<code>.pszip</code>/<code>.psbackup</code>) you select&mdash;never your entire storage library.</td>
             </tr>
             <tr>
               <td><strong>Internet &amp; Network State</strong><br /><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td>
               <td>Used for Google AdMob ads, checking connectivity (including Wi-Fi-only sync preference), and optional Google Drive backup/sync/PDF upload when you sign in.</td>
+            </tr>
+            <tr>
+              <td><strong>Advertising ID</strong><br /><code>com.google.android.gms.permission.AD_ID</code></td>
+              <td>Used by the Google Mobile Ads SDK (Google AdMob) on Android 13+ to serve, measure, and protect advertisements from fraud, subject to your device ad settings and regional consent.</td>
             </tr>
             <tr>
               <td><strong>Notifications</strong><br /><code>POST_NOTIFICATIONS</code></td>
@@ -307,7 +313,7 @@
 
       <h2 id="android-backup">6. Android Auto-Backup &amp; Device Transfer</h2>
       <p>
-        Phone Scanner sets <code>android:allowBackup="false"</code> and excludes its databases, preferences, and encrypted vault files (<code>pdf_password_vault.enc</code> and <code>app_lock_vault.enc</code>) via Android <code>data_extraction_rules</code>. Your documents and secrets are therefore not automatically copied to Android&rsquo;s OS cloud backup or transferred during automated device setup. To move your data between phones, use the App&rsquo;s manual <code>.pszip</code> backup export or opt-in Google Drive sync.
+        Phone Scanner sets <code>android:allowBackup="false"</code> and excludes its databases, preferences, and encrypted vault files (<code>pdf_password_vault.enc</code> and <code>app_lock_vault.enc</code>) via Android <code>data_extraction_rules</code>. Your documents and secrets are therefore not automatically copied to Android&rsquo;s OS cloud backup or transferred during automated device setup. To move your data between phones, use the App&rsquo;s manual <code>.psbackup</code> or <code>.pszip</code> export, or enable optional Google Drive sync.
       </p>
 
       <h2 id="third-party">7. Third-Party Services &amp; On-Device Libraries</h2>
@@ -326,7 +332,7 @@
         We do <strong>not</strong> sell or rent your personal information or documents to anyone. Because we do not operate backend servers receiving your files, your data leaves your device only in these specific cases:
       </p>
       <ul>
-        <li><strong>When you share or export:</strong> Sending a PDF, image, extracted text, or <code>.pszip</code> file to another app, email, printer, or cloud service you choose.</li>
+        <li><strong>When you share or export:</strong> Sending a PDF, image, extracted text (<code>.txt</code>/<code>.docx</code>), <code>.pszip</code> package, or <code>.psbackup</code> archive to another app, email, printer, or cloud service you choose.</li>
         <li><strong>When you enable Google Drive backup/sync or PDF upload:</strong> Transmitted directly over HTTPS to your own Google Drive account.</li>
         <li><strong>Google AdMob advertising:</strong> Technical and advertising identifiers collected directly by the Google Mobile Ads SDK as described in <a href="#advertising">Section 4</a>.</li>
         <li><strong>Emailing support directly:</strong> If you email <a href="mailto:aj.digital.works.apps@gmail.com">aj.digital.works.apps@gmail.com</a> for feedback or support, we receive your email address and whatever message or attachments you choose to include, used solely to respond to you.</li>
@@ -335,8 +341,8 @@
       <h2 id="retention-deletion">9. Data Retention, Control &amp; Deletion</h2>
       <p>You stay in full control of your data at all times:</p>
       <ul>
-        <li><strong>On-device data:</strong> Delete individual pages, documents, or Recycle Bin entries inside the App, clear App data in Android Settings (<strong>Settings &rarr; Apps &rarr; Phone Scanner &rarr; Storage &rarr; Clear storage</strong>), or uninstall Phone Scanner to remove all local app data. (Files you previously exported to shared folders like <code>Pictures/PhoneScanner</code> or <code>Downloads</code> remain there until you delete them.)</li>
-        <li><strong>Hidden Google Drive backup (<code>appDataFolder</code>):</strong> Open Phone Scanner &rarr; <strong>Settings &rarr; Google Drive Backup &rarr; Delete Cloud Backup Data</strong> to permanently remove Phone Scanner&rsquo;s hidden backup files and synced settings from your Google Drive.</li>
+        <li><strong>On-device data:</strong> Delete individual pages, documents, or Recycle Bin entries inside the App (items in the Recycle Bin are automatically and permanently deleted after 30 days). You can also clear App data in Android Settings (<strong>Settings &rarr; Apps &rarr; Phone Scanner &rarr; Storage &rarr; Clear storage</strong>) or uninstall Phone Scanner to remove local app data (unless you choose Android&rsquo;s prompt to keep app data during uninstall). Files you previously exported to shared folders such as <code>Documents/PhoneScanner</code> or <code>Pictures/PhoneScanner</code> remain there until you delete them.</li>
+        <li><strong>Hidden Google Drive backup (<code>appDataFolder</code>):</strong> Open Phone Scanner &rarr; <strong>Settings &rarr; Google Drive Backup &rarr; Delete Cloud Backup Data</strong> to permanently remove Phone Scanner&rsquo;s hidden backup files and synced settings from your Google Drive. <strong>Important:</strong> This permanently deletes any cloud-only documents that are not currently saved on your phone.</li>
         <li><strong>Visible Google Drive PDFs (<code>PhoneScanner/PDFs/</code>):</strong> Remove them from the App&rsquo;s Drive PDF browser or directly inside the Google Drive app/website (moved to your Google Drive Trash, recoverable for 30 days under Google&rsquo;s standard Trash policy).</li>
         <li><strong>Disconnect or revoke Google access:</strong> Sign out inside Phone Scanner&rsquo;s Google Drive settings, and/or revoke access anytime at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account &rarr; Third-party apps &amp; services</a>.</li>
         <li><strong>Advertising ID:</strong> Reset or delete your Android Advertising ID at any time in Android Settings &rarr; Google &rarr; Ads.</li>
@@ -361,12 +367,12 @@
         Depending on where you live—including rights under the <strong>GDPR / UK GDPR</strong> (EEA/UK), <strong>CCPA / CPRA</strong> (California), or India&rsquo;s <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>—you may have rights to access, correct, delete, export, or restrict processing of personal data, and to withdraw consent where processing relies on consent.
       </p>
       <p>
-        Because Phone Scanner stores your documents locally on your device (or optionally inside your own Google Drive account), you can directly access, export (<code>.pszip</code> / PDF), and delete your documents anytime within the App or Google Drive. For AdMob data controls, use Android&rsquo;s ad settings and any in-app consent options provided in your region. For any support-email data requests or questions, contact <a href="mailto:aj.digital.works.apps@gmail.com">aj.digital.works.apps@gmail.com</a>.
+        Because Phone Scanner stores your documents locally on your device (or optionally inside your own Google Drive account), you can directly access, export (<code>.psbackup</code> / <code>.pszip</code> / PDF), and delete your documents anytime within the App or Google Drive. For AdMob data controls, use Android&rsquo;s ad settings and any in-app consent options provided in your region. For any support-email data requests or questions, contact <a href="mailto:aj.digital.works.apps@gmail.com">aj.digital.works.apps@gmail.com</a>.
       </p>
 
       <h2 id="changes">13. Changes to This Privacy Policy</h2>
       <p>
-        We may update this Privacy Policy from time to time—for example, when adding new features or updating legal disclosures. When we make changes, we will post the revised version on this page and update the &ldquo;Last Updated&rdquo; date at the top. Continued use of the App after an updated policy is posted indicates your acceptance of the updated terms.
+        We may update this Privacy Policy from time to time—for example, when adding new features or updating legal disclosures. When we make changes, we will post the revised version on this page and update the &ldquo;Last Updated&rdquo; date at the top. Continued use of the App after an updated policy is posted indicates your acceptance of the updated policy.
       </p>
 
       <h2 id="contact">14. Contact Us</h2>
@@ -375,7 +381,7 @@
         <p><strong>Publisher:</strong> AJ Digital Works</p>
         <p><strong>Developer:</strong> Ayush Joshi</p>
         <p><strong>App:</strong> Phone Scanner (<code>com.phone.scanner</code>)</p>
-        <p><strong>Email:</strong> <a href="mailto:aj.digital.works.apps@gmail.com">aj.digital.works.apps@gmail.com</a></p>
+        <p><strong>Privacy &amp; Grievance Contact:</strong> <a href="mailto:aj.digital.works.apps@gmail.com">aj.digital.works.apps@gmail.com</a></p>
       </div>
         </article>
       </div>
@@ -391,7 +397,7 @@
             <span>Phone Scanner</span>
           </div>
           <p class="footer-desc">
-            Official website for the offline-first document scanner &amp; 13-tool PDF suite for Android, developed by <strong>Ayush Joshi</strong> and published by <strong>AJ Digital Works</strong>.
+            An offline-first document scanner and 13-tool PDF suite for Android. Crafted by <strong>Ayush Joshi</strong> at <strong>AJ Digital Works</strong>.
           </p>
           <div class="footer-chips">
             <span class="mini-chip"><code>com.phone.scanner</code></span>
@@ -405,7 +411,7 @@
           <ul>
             <li><a href="index.html#tools-explorer">Interactive 13 Tools</a></li>
             <li><a href="index.html#appearance-lab">Live Theme &amp; Font Lab</a></li>
-            <li><a href="index.html#live-app">Live Interactive App Demo</a></li>
+            <li><a href="index.html#live-app">Interactive App Preview</a></li>
             <li><a href="features.html#editing-flow">8-Stage Editing Flow</a></li>
             <li><a href="features.html#spotlights">Key Features</a></li>
             <li><a href="features.html#screenshots">App Screenshots</a></li>
@@ -440,7 +446,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 AJ Digital Works (Ayush Joshi). Android-only native app (<code>arm64-v8a</code>).</span>
+        <span>&copy; 2026 AJ Digital Works. Built for Android 10+.</span>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <button type="button" class="footer-theme-status" data-open-theme-sheet title="Open live theme and font controls">
             <span class="theme-swatch-dot" aria-hidden="true"></span>

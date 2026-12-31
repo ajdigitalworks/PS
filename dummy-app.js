@@ -649,7 +649,7 @@
       ? `
         <div class="psa-appbar surface bordered">
           <button type="button" class="psa-icon-btn" data-toggle-search aria-label="Close search">${ico("ic_arrow_back_24", 20)}</button>
-          <input type="search" class="psa-search-input" data-home-search value="${state.searchQuery.replace(/"/g, "&quot;")}" placeholder="Search names or OCR text..." aria-label="Search documents" />
+          <input type="search" class="psa-search-input" data-home-search value="${state.searchQuery.replace(/"/g, "&quot;")}" placeholder="Search documents or OCR text..." aria-label="Search documents" />
         </div>
       `
       : `
@@ -704,7 +704,7 @@
       }
     } else {
       body = `
-        <div style="font-size:0.78em;color:var(--md-sys-color-on-surface-variant);padding:0 2px;">All <strong>13 Built-In PS Tools</strong> with the exact app vector icons.</div>
+        <div style="font-size:0.78em;color:var(--md-sys-color-on-surface-variant);padding:0 2px;">All <strong>13 built-in offline PDF, OCR, ID, and QR tools.</strong></div>
         ${TOOL_GROUPS.map((g) => `
           <div class="psa-cat static">${ico(g.icon, 16)} ${g.title}</div>
           <div class="psa-card">
@@ -744,7 +744,7 @@
     const items = isDocs ? TRASH_DOCS : TRASH_ZIPS;
     const bannerDesc = isDocs
       ? "Uncompressed PS Docs stay here for 24 hours, then auto-archive as .pszip. Auto-deleted after 30 days."
-      : "Compact .pszip archives with originals & edit layers (no baked images or PDFs). Auto-deleted after 30 days.";
+      : "Compact .pszip archives with originals & edit layers (no processed images or PDFs). Auto-deleted after 30 days.";
     const storageLine = isDocs ? "PS Docs size: 22.8 MB" : ".pszip size: 4.3 MB";
 
     return `
@@ -801,7 +801,7 @@
       importQuality: "Ask every time",
       exportQuality: "Ask every time",
       savingQuality: "Ask every time",
-      pageSize: "A4 (21.0 cm x 29.7 cm)",
+      pageSize: "A4 (21.0 cm × 29.7 cm)",
       sharedPdf: "Ask every time",
       ocrEngine: "English + Handwriting Boost"
     };
@@ -841,7 +841,7 @@
                 <span>${c.name.split(" ")[0]}</span>
               </button>
             `).join("")}
-            <button type="button" class="psa-sw" data-st="all-colors"><i style="background:conic-gradient(#b3261e,#e04f00,#1b5e20,#0061a4,#6750a4,#b3261e);"></i><span>All 35</span></button>
+            <button type="button" class="psa-sw" data-st="all-colors"><i style="background:conic-gradient(#b3261e,#e04f00,#1b5e20,#0061a4,#6750a4,#b3261e);"></i><span>All</span></button>
           </div>
           <button type="button" class="psa-row" data-st="style-pick">
             <span class="psa-row-ico">${ico("ic_wand_stars_24px", 19)}</span>
@@ -1281,7 +1281,7 @@
       const isDocs = state.recycleTab === "docs";
       rightHdr = `
         <span class="psa-land-title">Recycle Bin</span>
-        <button type="button" class="psa-land-del-all" data-play-title="Delete All" data-play-msg="Permanent delete &amp; batch Recycle Bin controls run inside the full Android app.">${ico("ic_delete_all_24", 17)}<span>Delete All</span></button>
+        <button type="button" class="psa-land-del-all" data-play-title="Empty Bin" data-play-msg="Permanent delete &amp; batch Recycle Bin controls run inside the full Android app.">${ico("ic_delete_all_24", 17)}<span>Empty Bin</span></button>
         <div class="psa-land-pills">
           ${pillBtn("data-rtab", "docs", isDocs, "ic_icon_ps_doc", "PS Docs")}
           ${pillBtn("data-rtab", "zip", !isDocs, "ic_pszip_24", "PS Zip")}
@@ -1289,7 +1289,7 @@
       `;
       const bannerDesc = isDocs
         ? "Uncompressed PS Docs stay here for 24 hours, then auto-archive as .pszip. Auto-deleted after 30 days."
-        : "Compact .pszip archives with originals & edit layers (no baked images or PDFs). Auto-deleted after 30 days.";
+        : "Compact .pszip archives with originals & edit layers (no processed images or PDFs). Auto-deleted after 30 days.";
       const storageLine = isDocs ? "PS Docs size: 22.8 MB" : ".pszip size: 4.3 MB";
       const items = isDocs ? TRASH_DOCS : TRASH_ZIPS;
       rightBody = `
@@ -1557,7 +1557,7 @@
       } else if (k === "color-sys") updatePhonePrefs({ colorFollowSystem: !snap.prefs.colorFollowSystem });
       else if (k === "all-colors") {
         openSheet(
-          "All 35 Color Palettes",
+          "System & 35 Color Presets",
           `<div class="psa-color-grid">
             ${T.PRESET_COLORS.map((c) => `
               <button type="button" class="psa-sw${(!snap.prefs.colorFollowSystem && snap.prefs.colorId === c.id) || (snap.prefs.colorFollowSystem && c.id === "system") ? " sel" : ""}" data-pick-35="${c.id}">
@@ -1673,7 +1673,7 @@
       openSheet(
         key === "appearance" ? "Appearance Info" : "Font Size & Style Info",
         key === "appearance"
-          ? `<p style="font-size:0.88em;line-height:1.5;color:var(--md-sys-color-on-surface-variant);margin:0;">Changes here apply <strong>only inside this phone preview</strong> — test Light, Dark, AMOLED Pure Black (<code>#000000</code>), 35 colors, 5 Palette Styles &amp; 3 Contrast Levels without changing the website theme.</p>`
+          ? `<p style="font-size:0.88em;line-height:1.5;color:var(--md-sys-color-on-surface-variant);margin:0;">Changes here apply <strong>only inside this phone preview</strong> — test Light, Dark, AMOLED Pure Black (<code>#000000</code>), System wallpaper + 35 preset colors, 5 Palette Styles &amp; 3 Contrast Levels without changing the website theme.</p>`
           : `<p style="font-size:0.88em;line-height:1.5;color:var(--md-sys-color-on-surface-variant);margin:0;">Choose from 7 text scales (75%–130%) and 14 built-in fonts — starts on Liberation Serif or Follow System anytime. Scaling applies <strong>only inside this phone preview</strong> so the outer website stays steady. Custom <code>.ttf/.otf/.zip</code> imports work in the Android app.</p>`,
         `<button type="button" class="psa-filled-btn" data-s-close>Got it</button>`
       );
