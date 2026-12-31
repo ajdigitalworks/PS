@@ -24,48 +24,241 @@
       .replace(/>/g, "&gt;");
   }
 
-  /* -------------------- Full-Screen Gallery Lightbox (tools.html & features.html) -------------------- */
+  /* -------------------- Immersive Full-Screen Gallery Viewer (tools.html & features.html) -------------------- */
   const galleryCards = Array.from(document.querySelectorAll(".gallery-grid .gallery-card"));
   if (galleryCards.length) {
-    let lbIndex = 0;
-    let lbBackdrop = null;
+    const MIN_ZOOM = 1;
+    const MAX_ZOOM = 3;
+    const ZOOM_STEP = 0.5;
+    const SWIPE_THRESHOLD = 55;
+    const PLUS_ICON = `<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>`;
+    const MINUS_ICON = `<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13H5v-2h14v2z"/></svg>`;
 
-    function openLightbox(idx) {
+    let lbIndex = 0;
+    let lbEl = null;
+    let lbStage = null;
+    let lbImg = null;
+    let lbEmpty = null;
+    let lbZoomReadout = null;
+    let lbZoomInBtn = null;
+    let lbZoomOutBtn = null;
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let controlsHidden = false;
+    let tapTimer = null;
+    let lastTapTime = 0;
+    let pointerState = null;
+    let pinchState = null;
+
+    function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+    function clampPan() {
+      if (!lbImg || scale <= 1) { panX = 0; panY = 0; return; }
+      const baseW = lbImg.offsetWidth;
+      const baseH = lbImg.offsetHeight;
+      const maxX = baseW * scale > window.innerWidth ? (baseW * scale - window.innerWidth) / 2 + 24 : 0;
+      const maxY = baseH * scale > window.innerHeight ? (baseH * scale - window.innerHeight) / 2 + 24 : 0;
+      panX = clamp(panX, -maxX, maxX);
+      panY = clamp(panY, -maxY, maxY);
+    }
+
+    function applyTransform(dragDx = 0, animate = false) {
+      if (!lbImg) return;
+      lbImg.classList.toggle("is-animating", animate);
+      if (scale <= 1) {
+        lbImg.style.transform = `translate3d(${dragDx}px, 0, 0) scale(1)`;
+      } else {
+        lbImg.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
+      }
+      lbEl?.classList.toggle("is-zoomed", scale > 1);
+      if (lbZoomReadout) lbZoomReadout.textContent = `${Math.round(scale * 100)}%`;
+      if (lbZoomOutBtn) lbZoomOutBtn.disabled = scale <= MIN_ZOOM + 0.01;
+      if (lbZoomInBtn) lbZoomInBtn.disabled = scale >= MAX_ZOOM - 0.01;
+    }
+
+    function setZoom(nextScale, animate = true) {
+      scale = clamp(Math.round(nextScale * 100) / 100, MIN_ZOOM, MAX_ZOOM);
+      clampPan();
+      applyTransform(0, animate);
+    }
+
+    function toggleControls() {
+      if (!lbEl) return;
+      controlsHidden = !controlsHidden;
+      lbEl.classList.toggle("controls-hidden", controlsHidden);
+    }
+
+    function showSlide(idx, slideDir = 0) {
       lbIndex = (idx + galleryCards.length) % galleryCards.length;
       const card = galleryCards[lbIndex];
       const title = card.querySelector(".gallery-meta h4")?.textContent || "App Screen";
-      const desc = card.querySelector(".desc")?.textContent || "";
       const img = card.querySelector("img");
       const loaded = img && img.naturalWidth > 0;
 
-      if (lbBackdrop) lbBackdrop.remove();
-      lbBackdrop = document.createElement("div");
-      lbBackdrop.className = "m3-backdrop open";
-      lbBackdrop.innerHTML = `
-        <div class="m3-dialog" role="dialog" aria-modal="true" style="max-width:540px;" aria-label="${title}">
-          <div class="m3-dialog-head">
-            <div><h3>${title}</h3><p class="m3-dialog-sub">Screen ${lbIndex + 1} of ${galleryCards.length}</p></div>
-            <button type="button" class="m3-icon-btn" data-lb-close aria-label="Close">${ico("ic_close_24", 20)}</button>
+      scale = 1; panX = 0; panY = 0;
+      lbEl.setAttribute("aria-label", title);
+
+      if (loaded) {
+        lbImg.style.display = "block";
+        lbEmpty.style.display = "none";
+        lbImg.alt = title;
+        lbImg.src = img.src;
+        if (slideDir !== 0) {
+          lbImg.classList.remove("is-animating");
+          lbImg.style.transform = `translate3d(${slideDir * 44}px, 0, 0) scale(1)`;
+          void lbImg.offsetWidth;
+        }
+        applyTransform(0, slideDir !== 0);
+      } else {
+        lbImg.style.display = "none";
+        lbImg.removeAttribute("src");
+        lbEmpty.style.display = "block";
+        applyTransform(0, false);
+      }
+    }
+
+    function closeLightbox() {
+      if (!lbEl) return;
+      if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+      lbEl.remove();
+      lbEl = null; lbStage = null; lbImg = null; lbEmpty = null;
+      lbZoomReadout = null; lbZoomInBtn = null; lbZoomOutBtn = null;
+      pointerState = null; pinchState = null;
+      document.body.classList.remove("modal-open");
+    }
+
+    function openLightbox(idx) {
+      if (!lbEl) {
+        controlsHidden = false;
+        lbEl = document.createElement("div");
+        lbEl.className = "ps-lb";
+        lbEl.setAttribute("role", "dialog");
+        lbEl.setAttribute("aria-modal", "true");
+        const multi = galleryCards.length > 1;
+        lbEl.innerHTML = `
+          <div class="ps-lb-stage" data-lb-stage>
+            <img class="ps-lb-img" data-lb-img alt="" draggable="false" />
+            <p class="ps-lb-empty" data-lb-empty style="display:none;">Preview unavailable.</p>
           </div>
-          <div class="m3-dialog-body">
-            <div class="lightbox-img-box">
-              ${loaded ? `<img src="${img.src}" alt="${title}" />` : `<p class="muted" style="padding:36px 16px;text-align:center;">Preview unavailable.</p>`}
-            </div>
-            ${desc ? `<p class="muted" style="font-size:0.86rem;text-align:center;">${desc}</p>` : ""}
+          <button type="button" class="ps-lb-btn ps-lb-close" data-lb-close aria-label="Close">${ico("ic_close_24", 22)}</button>
+          ${multi ? `<button type="button" class="ps-lb-btn ps-lb-arrow ps-lb-prev" data-lb-prev aria-label="Previous screenshot">${ico("ic_chevron_left_24", 26)}</button>` : ""}
+          ${multi ? `<button type="button" class="ps-lb-btn ps-lb-arrow ps-lb-next" data-lb-next aria-label="Next screenshot">${ico("ic_chevron_right_24", 26)}</button>` : ""}
+          <div class="ps-lb-zoom-bar" data-lb-zoombar role="group" aria-label="Zoom controls">
+            <button type="button" class="ps-lb-zoom-btn" data-lb-zoom-out aria-label="Zoom out">${MINUS_ICON}</button>
+            <button type="button" class="ps-lb-zoom-readout" data-lb-zoom-reset aria-label="Reset zoom">100%</button>
+            <button type="button" class="ps-lb-zoom-btn" data-lb-zoom-in aria-label="Zoom in">${PLUS_ICON}</button>
           </div>
-          <div class="m3-dialog-foot" style="justify-content:space-between;">
-            <button type="button" class="m3-btn m3-btn-outlined m3-btn-sm" data-lb-prev>&larr; Prev</button>
-            <button type="button" class="m3-btn m3-btn-tonal m3-btn-sm" data-lb-next>Next &rarr;</button>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(lbBackdrop);
-      document.body.classList.add("modal-open");
-      const close = () => { if (!lbBackdrop) return; lbBackdrop.remove(); lbBackdrop = null; document.body.classList.remove("modal-open"); };
-      lbBackdrop.addEventListener("click", (e) => { if (e.target === lbBackdrop) close(); });
-      lbBackdrop.querySelector("[data-lb-close]").addEventListener("click", close);
-      lbBackdrop.querySelector("[data-lb-prev]").addEventListener("click", () => openLightbox(lbIndex - 1));
-      lbBackdrop.querySelector("[data-lb-next]").addEventListener("click", () => openLightbox(lbIndex + 1));
+        `;
+        document.body.appendChild(lbEl);
+        document.body.classList.add("modal-open");
+
+        lbStage = lbEl.querySelector("[data-lb-stage]");
+        lbImg = lbEl.querySelector("[data-lb-img]");
+        lbEmpty = lbEl.querySelector("[data-lb-empty]");
+        lbZoomReadout = lbEl.querySelector("[data-lb-zoom-reset]");
+        lbZoomInBtn = lbEl.querySelector("[data-lb-zoom-in]");
+        lbZoomOutBtn = lbEl.querySelector("[data-lb-zoom-out]");
+
+        lbEl.querySelector("[data-lb-close]").addEventListener("click", (e) => { e.stopPropagation(); closeLightbox(); });
+        lbEl.querySelector("[data-lb-prev]")?.addEventListener("click", (e) => { e.stopPropagation(); showSlide(lbIndex - 1, -1); });
+        lbEl.querySelector("[data-lb-next]")?.addEventListener("click", (e) => { e.stopPropagation(); showSlide(lbIndex + 1, 1); });
+        lbZoomOutBtn.addEventListener("click", (e) => { e.stopPropagation(); setZoom(scale - ZOOM_STEP, true); });
+        lbZoomInBtn.addEventListener("click", (e) => { e.stopPropagation(); setZoom(scale + ZOOM_STEP, true); });
+        lbZoomReadout.addEventListener("click", (e) => { e.stopPropagation(); setZoom(1, true); });
+
+        /* Pointer drag (swipe at 1x, pan when zoomed) + single-tap toggle + double-tap zoom */
+        lbStage.addEventListener("pointerdown", (e) => {
+          if ((e.pointerType === "mouse" && e.button !== 0) || pinchState) return;
+          pointerState = {
+            id: e.pointerId, startX: e.clientX, startY: e.clientY,
+            origPanX: panX, origPanY: panY, moved: false, swipeMode: false
+          };
+          lbStage.setPointerCapture?.(e.pointerId);
+        });
+
+        lbStage.addEventListener("pointermove", (e) => {
+          if (!pointerState || pointerState.id !== e.pointerId || pinchState) return;
+          const dx = e.clientX - pointerState.startX;
+          const dy = e.clientY - pointerState.startY;
+          if (!pointerState.moved && Math.hypot(dx, dy) > 8) {
+            pointerState.moved = true;
+            pointerState.swipeMode = scale <= 1 && Math.abs(dx) >= Math.abs(dy);
+          }
+          if (!pointerState.moved) return;
+          if (scale > 1) {
+            panX = pointerState.origPanX + dx;
+            panY = pointerState.origPanY + dy;
+            clampPan();
+            applyTransform(0, false);
+          } else if (pointerState.swipeMode && galleryCards.length > 1) {
+            applyTransform(dx, false);
+          }
+        });
+
+        function finishPointer(e, cancelled) {
+          if (!pointerState || pointerState.id !== e.pointerId) return;
+          const ps = pointerState;
+          pointerState = null;
+          const dx = e.clientX - ps.startX;
+          const dy = e.clientY - ps.startY;
+          if (!cancelled && ps.moved && scale <= 1 && ps.swipeMode && galleryCards.length > 1) {
+            if (Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.1) {
+              showSlide(dx < 0 ? lbIndex + 1 : lbIndex - 1, dx < 0 ? 1 : -1);
+            } else {
+              applyTransform(0, true);
+            }
+            return;
+          }
+          if (!cancelled && !ps.moved) {
+            const now = Date.now();
+            if (now - lastTapTime < 260) {
+              if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+              lastTapTime = 0;
+              setZoom(scale > 1 ? 1 : 2, true);
+            } else {
+              lastTapTime = now;
+              if (tapTimer) clearTimeout(tapTimer);
+              tapTimer = setTimeout(() => { tapTimer = null; toggleControls(); }, 230);
+            }
+          }
+        }
+        lbStage.addEventListener("pointerup", (e) => finishPointer(e, false));
+        lbStage.addEventListener("pointercancel", (e) => finishPointer(e, true));
+
+        /* Two-finger pinch-to-zoom */
+        lbStage.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 2) {
+            pointerState = null;
+            const d = Math.hypot(
+              e.touches[1].clientX - e.touches[0].clientX,
+              e.touches[1].clientY - e.touches[0].clientY
+            );
+            pinchState = { startDist: Math.max(10, d), startScale: scale };
+          }
+        }, { passive: true });
+        lbStage.addEventListener("touchmove", (e) => {
+          if (e.touches.length === 2 && pinchState) {
+            e.preventDefault();
+            const d = Math.hypot(
+              e.touches[1].clientX - e.touches[0].clientX,
+              e.touches[1].clientY - e.touches[0].clientY
+            );
+            setZoom(pinchState.startScale * (d / pinchState.startDist), false);
+          }
+        }, { passive: false });
+        lbStage.addEventListener("touchend", (e) => {
+          if (e.touches.length < 2) pinchState = null;
+        }, { passive: true });
+
+        /* Mouse wheel zoom on desktop */
+        lbStage.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.25 : -0.25;
+          setZoom(scale + delta, false);
+        }, { passive: false });
+      }
+      showSlide(idx, 0);
     }
 
     galleryCards.forEach((card, i) => {
@@ -76,11 +269,15 @@
       card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(i); } });
     });
     document.addEventListener("keydown", (e) => {
-      if (!lbBackdrop) return;
-      if (e.key === "Escape") { lbBackdrop.remove(); lbBackdrop = null; document.body.classList.remove("modal-open"); }
-      if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
-      if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
+      if (!lbEl) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft" && galleryCards.length > 1) showSlide(lbIndex - 1, -1);
+      else if (e.key === "ArrowRight" && galleryCards.length > 1) showSlide(lbIndex + 1, 1);
+      else if (e.key === "+" || e.key === "=") setZoom(scale + ZOOM_STEP, true);
+      else if (e.key === "-" || e.key === "_") setZoom(scale - ZOOM_STEP, true);
+      else if (e.key === "0") setZoom(1, true);
     });
+    window.addEventListener("resize", () => { if (lbEl) { clampPan(); applyTransform(0, false); } });
   }
 
   /* -------------------- Interactive 5-Activity Dummy App -------------------- */
