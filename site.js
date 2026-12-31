@@ -674,7 +674,7 @@
     buildAppearanceControls(appearanceLab, { compact: false });
   }
 
-  /* -------------------- Auto-detect Screenshots (Screenshot01..18.png) -------------------- */
+  /* -------------------- Auto-detect Screenshots (Screenshot01..26) -------------------- */
   function attachShotSlotListeners(slot) {
     const img = slot.querySelector("img");
     if (!img) return;
@@ -1063,8 +1063,8 @@
       {
         id: "display", label: "Display", icon: "ic_nav_display",
         header: "Appearance, Fonts & Rotation",
-        shot: "screenshots/Screenshot05.png", shotLabel: "Settings → Display",
-        altShot: "screenshots/Screenshot06.png", altLabel: "Fonts & Rotation",
+        shot: "screenshots/Screenshot14_Settings_Display_Appearance.png", shotLabel: "Settings → Display",
+        altShot: "screenshots/Screenshot15_Settings_Display_Fonts_Rotation.png", altLabel: "Fonts & Rotation",
         groups: [
           {
             title: "Appearance", icon: "ic_cat_appearance",
@@ -1086,7 +1086,8 @@
       {
         id: "docs", label: "Docs", icon: "ic_nav_docs",
         header: "Document Settings & OCR",
-        shot: "screenshots/Screenshot07.png", shotLabel: "Settings → Docs",
+        shot: "screenshots/Screenshot13_OCR_Result_EN_HI.png", shotLabel: "OCR Result (EN + HI)",
+        altShot: "screenshots/Screenshot25_OCR_Extract_Page_List.png", altLabel: "OCR Page List",
         groups: [
           {
             title: "Document Settings", icon: "ic_cat_document_settings",
@@ -1108,7 +1109,7 @@
       {
         id: "notices", label: "Notices", icon: "ic_nav_notices",
         header: "Welcome Guide, Hints & Warnings",
-        shot: "screenshots/Screenshot08.png", shotLabel: "Settings → Notices",
+        shot: null, shotLabel: "Settings → Notices",
         groups: [
           {
             title: "Welcome & Feature Hints", icon: "ic_info_24",
@@ -1129,7 +1130,7 @@
       {
         id: "security", label: "Security", icon: "ic_nav_security",
         header: "Security, Vault & Trust Center",
-        shot: "screenshots/Screenshot09.png", shotLabel: "Settings → Security",
+        shot: "screenshots/Screenshot16_Settings_Security.png", shotLabel: "Settings → Security",
         groups: [
           {
             title: "Security & Passwords", icon: "ic_nav_security",
@@ -1144,7 +1145,7 @@
       {
         id: "backup", label: "Backup", icon: "ic_nav_backup",
         header: "Backup, Restore & Optional Drive",
-        shot: "screenshots/Screenshot10.png", shotLabel: "Settings → Backup",
+        shot: "screenshots/Screenshot17_Settings_Backup_Drive.png", shotLabel: "Settings → Backup",
         groups: [
           {
             title: "Backup & Restore", icon: "ic_cat_backup_restore",
@@ -1207,9 +1208,15 @@
       const useSrc = showingAlt && tab.altShot ? tab.altShot : tab.shot;
       const useCap = showingAlt && tab.altLabel ? tab.altLabel : tab.shotLabel;
       phoneSlot.classList.remove("has-img");
-      phoneImg.alt = `Phone Scanner — ${useCap}`;
-      phoneImg.src = useSrc;
-      phoneCap.textContent = `${useCap} (${useSrc.split("/").pop()})`;
+      if (useSrc) {
+        phoneImg.alt = `Phone Scanner — ${useCap}`;
+        phoneImg.src = useSrc;
+        phoneCap.textContent = `${useCap} (${useSrc.split("/").pop()})`;
+      } else {
+        phoneImg.removeAttribute("src");
+        phoneImg.alt = "";
+        phoneCap.textContent = `${useCap} (capture pending)`;
+      }
       if (altBtn) {
         if (tab.altShot) {
           altBtn.style.display = "inline-flex";
