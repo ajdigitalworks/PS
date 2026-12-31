@@ -677,7 +677,7 @@ p { margin: 0; }
   color: var(--md-sys-color-on-primary);
 }
 
-/* M3 Expressive Thick Discrete Slider (exact match to Screenshot06.png!) */
+/* M3 Expressive Thick Discrete Slider (exact match to Screenshot15_Settings_Display_Fonts_Rotation.png!) */
 .m3-slider-wrap { margin-left: 40px; margin-top: 6px; transition: opacity 0.16s var(--ease-m3); }
 .m3-slider-wrap.is-disabled { opacity: 0.42; pointer-events: none; }
 .m3-slider-head {
@@ -767,7 +767,7 @@ p { margin: 0; }
 .m3-slider-labels span:first-child { text-align: left; }
 .m3-slider-labels span:last-child { text-align: right; }
 
-/* Live Typography Preview Box — Matches Screenshot06.png */
+/* Live Typography Preview Box — Matches Screenshot15_Settings_Display_Fonts_Rotation.png */
 .m3-font-preview-head {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin-bottom: 8px;
